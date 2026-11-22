@@ -313,6 +313,12 @@ if (currentLang !== "pt") {
     el.textContent = el.getAttribute(`data-i18n-${currentLang}`);
     el.lang = currentLang;
   });
+
+  document.querySelectorAll(`[data-cv-${currentLang}]`).forEach((el) => {
+    const file = el.getAttribute(`data-cv-${currentLang}`);
+    el.href = file;
+    el.download = file.split("/").pop();
+  });
 }
 /* FIM: 8. TRADUÇÃO AUTOMÁTICA (GOOGLE TRADUTOR) */
 

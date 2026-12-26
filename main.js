@@ -357,3 +357,21 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   blocks.forEach(block => { block.classList.add("reveal"); revealObserver.observe(block); });
 }
 /* FIM: 10. ENTRADA SUAVE DOS BLOCOS */
+
+/* INÍCIO: botão de copiar cupom (troca o texto sem mudar o tamanho) */
+document.querySelectorAll('.copy-btn').forEach((botao) => {
+  const aviso = botao.nextElementSibling;
+  let tempo;
+  botao.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(botao.dataset.copy);
+      botao.classList.add('is-copied');
+      if (aviso) aviso.textContent = 'Cupom ' + botao.dataset.copy + ' copiado';
+      clearTimeout(tempo);
+      tempo = setTimeout(() => { botao.classList.remove('is-copied'); if (aviso) aviso.textContent = ''; }, 2500);
+    } catch {
+      if (aviso) aviso.textContent = 'Não deu para copiar. O cupom é ' + botao.dataset.copy;
+    }
+  });
+});
+/* FIM: botão de copiar cupom */
